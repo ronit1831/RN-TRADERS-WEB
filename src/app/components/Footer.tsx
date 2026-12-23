@@ -29,6 +29,11 @@ export function Footer() {
             <h3 className="text-lg mb-6 text-[#FFC107]">Quick Links</h3>
             <ul className="space-y-3">
               <li>
+                <Link to="/" className="text-gray-400 hover:text-white transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="text-gray-400 hover:text-white transition-colors">
                   About Us
                 </Link>
@@ -45,7 +50,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/knowledge-center" className="text-gray-400 hover:text-white transition-colors">
-                  Knowledge Centre
+                  Knowledge Center
                 </Link>
               </li>
               <li>
@@ -60,6 +65,11 @@ export function Footer() {
           <div>
             <h3 className="text-lg mb-6 text-[#FFC107]">Products</h3>
             <ul className="space-y-3">
+              <li>
+                <Link to="/products" className="text-gray-400 hover:text-white transition-colors">
+                  All Products
+                </Link>
+              </li>
               <li>
                 <Link to="/sanitary-plumbing" className="text-gray-400 hover:text-white transition-colors">
                   Sanitary, Plumbing & Fixtures
@@ -91,7 +101,7 @@ export function Footer() {
                 <Phone className="w-5 h-5 text-[#FFC107] mt-1 flex-shrink-0" />
                 <div>
                   <a href="tel:+919050512555" className="text-gray-400 hover:text-white transition-colors">
-                    +91 9050512555
+                    +91 90505 12555
                   </a>
                 </div>
               </li>

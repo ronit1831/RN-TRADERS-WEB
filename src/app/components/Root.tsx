@@ -1,57 +1,39 @@
-import { Outlet } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import { Navigation } from "./Navigation";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { ScrollToTop } from "./ScrollToTop";
 import { GlowingCursor } from "./GlowingCursor";
-import { SplashScreen } from "./SplashScreen";
 import { AnalyticsTracker } from "./AnalyticsTracker";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+
+const pageTitles: Record<string, string> = {
+  "/": "RN Traders - Sanitary, Plumbing & Electrical Supplies",
+  "/about": "About Us | RN Traders",
+  "/products": "Products | RN Traders",
+  "/sanitary-plumbing": "Sanitary & Plumbing Supplies | RN Traders",
+  "/hardware-supplies": "Hardware Supplies | RN Traders",
+  "/electrical-supplies": "Electrical Supplies | RN Traders",
+  "/safety-equipment": "Safety Equipment | RN Traders",
+  "/industries": "Industries We Serve | RN Traders",
+  "/process": "Our Process | RN Traders",
+  "/knowledge-center": "Knowledge Center | RN Traders",
+  "/contact": "Contact Us | RN Traders",
+};
 
 export function Root() {
-  const [showSplash, setShowSplash] = useState(true);
-  const [hasShownSplash, setHasShownSplash] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
+  const { pathname } = useLocation();
   useEffect(() => {
-    // Check if device is mobile
-    const checkIfMobile = () => {
-      // Check if it's a touch-only device (no mouse)
-      const isTouchOnly = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-      // Check screen size - consider tablets as mobile too
-      const isSmallScreen = window.innerWidth < 1024;
-      
-      return isTouchOnly || (isSmallScreen && navigator.maxTouchPoints > 0);
-    };
-
-    setIsMobile(checkIfMobile());
-
-    // Check if splash has been shown in this session
-    const splashShown = sessionStorage.getItem("splashShown");
-    if (splashShown) {
-      setShowSplash(false);
-      setHasShownSplash(true);
-    }
-  }, []);
-
-  const handleSplashComplete = () => {
-    setShowSplash(false);
-    setHasShownSplash(true);
-    sessionStorage.setItem("splashShown", "true");
-  };
+    document.title = pageTitles[pathname] ?? "Page Not Found | RN Traders";
+  }, [pathname]);
 
   return (
-    <>
-      {showSplash && !hasShownSplash && (
-        <SplashScreen onComplete={handleSplashComplete} />
-      )}
-      <div className={`min-h-screen relative ${!isMobile ? 'cursor-none' : ''}`}>
-        <ScrollToTop />
-        <GlowingCursor />
-        <Navigation />
-        <Outlet />
-        <WhatsAppButton />
-        <AnalyticsTracker />
-      </div>
-    </>
+    <div className="min-h-screen relative overflow-x-clip">
+      <ScrollToTop />
+      <GlowingCursor />
+      <Navigation />
+      <Outlet />
+      <WhatsAppButton />
+      <AnalyticsTracker />
+    </div>
   );
 }

@@ -10,6 +10,7 @@ export function Contact() {
     email: "",
     phone: "",
     company: "",
+    subject: "Product quotation",
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -37,18 +38,15 @@ export function Contact() {
 
       if (response.ok) {
         setSubmitStatus("success");
-        alert("Thank you for your inquiry! We'll get back to you promptly.");
-        setFormData({ name: "", email: "", phone: "", company: "", message: "" });
+        setFormData({ name: "", email: "", phone: "", company: "", subject: "Product quotation", message: "" });
       } else {
         console.error("Form submission error:", result);
         setSubmitStatus("error");
-        alert("There was an error submitting your form. Please try again or contact us directly.");
-      }
+        }
     } catch (error) {
       console.error("Network error submitting form:", error);
       setSubmitStatus("error");
-      alert("There was an error submitting your form. Please try again or contact us directly.");
-    } finally {
+      } finally {
       setIsSubmitting(false);
     }
   };
@@ -57,7 +55,7 @@ export function Contact() {
     <div className="bg-white relative">
       {/* Hero Section */}
       <section className="relative h-[50vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0f0f0f]/90 to-[#0f0f0f]/70 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0f0f0f]/70 to-[#0f0f0f]/45 z-10" />
         <img
           src="https://images.unsplash.com/photo-1768321901705-e7879c7b9542?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb250cmFjdG9yJTIwYmx1ZXByaW50cyUyMHBsYW5uaW5nfGVufDF8fHx8MTc3MzEzMTMxMHww&ixlib=rb-4.1.0&q=80&w=1080"
           alt="Contact Us"
@@ -126,20 +124,22 @@ export function Contact() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="relative">
-                      <label className="block text-sm text-gray-700 mb-2">Name *</label>
+                      <label htmlFor="contact-name" className="block text-sm text-gray-700 mb-2">Name *</label>
                       <input
                         type="text"
                         required
+                        id="contact-name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full px-4 py-3 border border-gray-300 focus:border-[#FFC107] focus:ring-2 focus:ring-[#FFC107]/20 outline-none transition-all"
                       />
                     </div>
                     <div className="relative">
-                      <label className="block text-sm text-gray-700 mb-2">Email *</label>
+                      <label htmlFor="contact-email" className="block text-sm text-gray-700 mb-2">Email *</label>
                       <input
                         type="email"
                         required
+                        id="contact-email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full px-4 py-3 border border-gray-300 focus:border-[#FFC107] focus:ring-2 focus:ring-[#FFC107]/20 outline-none transition-all"
@@ -149,19 +149,21 @@ export function Contact() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="relative">
-                      <label className="block text-sm text-gray-700 mb-2">Phone *</label>
+                      <label htmlFor="contact-phone" className="block text-sm text-gray-700 mb-2">Phone *</label>
                       <input
                         type="tel"
                         required
+                        id="contact-phone"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full px-4 py-3 border border-gray-300 focus:border-[#FFC107] focus:ring-2 focus:ring-[#FFC107]/20 outline-none transition-all"
                       />
                     </div>
                     <div className="relative">
-                      <label className="block text-sm text-gray-700 mb-2">Company</label>
+                      <label htmlFor="contact-company" className="block text-sm text-gray-700 mb-2">Company</label>
                       <input
                         type="text"
+                        id="contact-company"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         className="w-full px-4 py-3 border border-gray-300 focus:border-[#FFC107] focus:ring-2 focus:ring-[#FFC107]/20 outline-none transition-all"
@@ -170,10 +172,27 @@ export function Contact() {
                   </div>
 
                   <div className="relative">
-                    <label className="block text-sm text-gray-700 mb-2">Message *</label>
+                    <label htmlFor="contact-subject" className="block text-sm text-gray-700 mb-2">Enquiry Type</label>
+                    <select
+                      id="contact-subject"
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className="w-full px-4 py-3 border border-gray-300 focus:border-[#FFC107] focus:ring-2 focus:ring-[#FFC107]/20 outline-none transition-all bg-white"
+                    >
+                      <option>Product quotation</option>
+                      <option>Material sourcing</option>
+                      <option>Safety equipment</option>
+                      <option>Delivery enquiry</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+
+                  <div className="relative">
+                    <label htmlFor="contact-message" className="block text-sm text-gray-700 mb-2">Message *</label>
                     <textarea
                       required
                       rows={6}
+                      id="contact-message"
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full px-4 py-3 border border-gray-300 focus:border-[#FFC107] focus:ring-2 focus:ring-[#FFC107]/20 outline-none transition-all resize-none"
@@ -194,6 +213,13 @@ export function Contact() {
                     </span>
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                   </motion.button>
+                  {submitStatus === "success" && (
+                    <p role="status" className="border border-green-300 bg-green-50 text-green-800 px-4 py-3">Thank you. Your enquiry has been sent and we will get back to you promptly.</p>
+                  )}
+                  {submitStatus === "error" && (
+                    <p role="alert" className="border border-red-300 bg-red-50 text-red-800 px-4 py-3">Your enquiry could not be sent. Please call +91 90505 12555 or email <a className="underline" href="mailto:rntraders@ronitwadhwa.com">rntraders@ronitwadhwa.com</a>.</p>
+                  )}
+                  <p className="text-sm text-gray-500">We use these details only to respond to your enquiry.</p>
                 </form>
               </div>
             </motion.div>
@@ -235,7 +261,7 @@ export function Contact() {
               <div className="bg-[#FFC107]/10 border border-[#FFC107]/30 p-8">
                 <div className="flex items-center mb-4">
                   <Sparkles className="w-6 h-6 text-[#FFC107] mr-2" />
-                  <h4 className="text-lg text-[#0f0f0f]">Quick Response Guarantee</h4>
+                  <h4 className="text-lg text-[#0f0f0f]">Quick Response</h4>
                 </div>
                 <p className="text-gray-700">
                   We typically respond to all inquiries within a few hours during
@@ -286,7 +312,7 @@ export function Contact() {
                 href="tel:+919050512555"
                 className="text-[#FFC107] hover:text-[#FFD54F] transition-colors text-lg"
               >
-                +91 9050512555
+                +91 90505 12555
               </a>
             </motion.div>
 
