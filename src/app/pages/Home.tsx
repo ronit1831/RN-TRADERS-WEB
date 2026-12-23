@@ -8,7 +8,7 @@ import {
   Wrench,
   Shield,
   MessageSquare,
-  DollarSign,
+  IndianRupee,
   Users,
   Zap,
   CheckCircle,
@@ -45,7 +45,7 @@ export function Home() {
           }}
           className="absolute inset-0"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0f0f0f]/85 via-[#0f0f0f]/75 to-[#FFC107]/30 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0f0f0f]/70 via-[#0f0f0f]/55 to-[#FFC107]/20 z-10" />
           <img
             src="https://images.unsplash.com/photo-1694521787162-5373b598945c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25zdHJ1Y3Rpb24lMjBzaXRlJTIwd29ya2VycyUyMGhlbG1ldHxlbnwxfHx8fDE3NzMxMjQ0NjB8MA&ixlib=rb-4.1.0&q=80&w=1080"
             alt="Construction Excellence"
@@ -267,7 +267,7 @@ function NewGenerationSection() {
 function WhyChooseSection() {
   const features = [
     {
-      icon: DollarSign,
+      icon: IndianRupee,
       title: "Transparent Business Practices",
       description: "Clear pricing with no hidden costs or surprises",
     },
@@ -593,7 +593,7 @@ function TransparencySection() {
       description: "No false promises, just clear and truthful updates",
     },
     {
-      icon: DollarSign,
+      icon: IndianRupee,
       title: "Clear Quotations",
       description: "Transparent pricing with detailed breakdowns",
     },
@@ -757,7 +757,7 @@ function CTASection() {
               href="tel:+919050512555"
               className="px-10 py-5 bg-transparent border-2 border-[#0f0f0f] text-[#0f0f0f] text-lg hover:bg-[#0f0f0f] hover:text-white transition-all duration-300 transform hover:scale-105"
             >
-              Call +91 9050512555
+              Call +91 90505 12555
             </a>
           </div>
         </motion.div>
