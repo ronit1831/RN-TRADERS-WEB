@@ -47,7 +47,7 @@ export function SafetyEquipment() {
     <div className="bg-white relative">
       {/* Hero Section */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0f0f0f]/90 to-[#0f0f0f]/70 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0f0f0f]/70 to-[#0f0f0f]/45 z-10" />
         <img
           src="https://images.unsplash.com/photo-1694521787162-5373b598945c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25zdHJ1Y3Rpb24lMjBzaXRlJTIwd29ya2VycyUyMGhlbG1ldHxlbnwxfHx8fDE3NzMxMjQ0NjB8MA&ixlib=rb-4.1.0&q=80&w=1080"
           alt="Safety Equipment"

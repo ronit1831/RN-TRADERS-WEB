@@ -11,6 +11,7 @@ import { Industries } from "./pages/Industries";
 import { Process } from "./pages/Process";
 import { KnowledgeCenter } from "./pages/KnowledgeCenter";
 import { Contact } from "./pages/Contact";
+import { NotFound } from "./pages/NotFound";
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
       { path: "process", Component: Process },
       { path: "knowledge-center", Component: KnowledgeCenter },
       { path: "contact", Component: Contact },
+      { path: "*", Component: NotFound },
     ],
   },
 ]);
