@@ -2,7 +2,6 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { Phone, Mail, MapPin, Send, Sparkles } from "lucide-react";
 import { Footer } from "../components/Footer";
-import { projectId, publicAnonKey } from "/utils/supabase/info";
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -23,14 +22,14 @@ export function Contact() {
 
     try {
       const response = await fetch(
-        `https://${projectId}.supabase.co/functions/v1/make-server-9d24831e/contact`,
+        "https://formsubmit.co/ajax/rntraders@ronitwadhwa.com",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${publicAnonKey}`,
+            "Accept": "application/json",
           },
-          body: JSON.stringify(formData),
+          body: JSON.stringify({ ...formData, _subject: `Website enquiry: ${formData.subject}`, _template: "table" }),
         }
       );
 
